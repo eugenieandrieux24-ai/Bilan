@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F8F5">
+<title>ATELIER SOLAIRE — Journal de Bord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Palette "Daylight Studio & Citrus Signal" — lumineux, joyeux, moderne */
+    --bg-canvas: #F6F7F2;
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #FFFDF7;
+    --bg-input: #F4F5F0;
+    --border-subtle: rgba(20, 32, 43, 0.08);
+    --border-focus: #0FA37F;
+    --border-strong: rgba(20, 32, 43, 0.14);
+
+    --text-primary: #14202B;
+    --text-secondary: #4A5A6A;
+    --text-muted: #7B8A97;
+
+    /* Accents joyeux & énergiques */
+    --accent-emerald: #0FA37F;      /* Matin / Positif */
+    --accent-emerald-dim: rgba(15, 163, 127, 0.11);
+    --accent-amber: #F59E0B;        /* Soir / Chaleur solaire */
+    --accent-amber-deep: #D97706;
+    --accent-amber-dim: rgba(245, 158, 11, 0.14);
+    --accent-cyan: #0EA5E9;         /* Langues / Data */
+    --accent-cyan-deep: #0284C7;
+    --accent-cyan-dim: rgba(14, 165, 233, 0.11);
+    --accent-coral: #E85D4A;        /* Alerte / Augmentation écran */
+    --accent-coral-dim: rgba(232, 93, 74, 0.12);
+    --accent-sun: #FFD447;          /* Touche lumineuse */
+
+    /* Fonts */
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Radii & Shadows */
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --shadow-card: 0 12px 30px -14px rgba(20, 32, 43, 0.10), 0 2px 6px rgba(20, 32, 43, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(circle at 8% 8%, rgba(255, 212, 71, 0.22) 0%, transparent 36%),
+      radial-gradient(circle at 92% 14%, rgba(14, 165, 233, 0.12) 0%, transparent 38%),
+      radial-gradient(circle at 80% 88%, rgba(15, 163, 127, 0.10) 0%, transparent 38%),
+      linear-gradient(rgba(20, 32, 43, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 32, 43, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout Shell */
+  .app-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* Sidebar Navigation */
+  .sidebar {
+    position: sticky;
+    top: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .brand {
+    padding: 0 8px;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-emerald);
+    background: var(--accent-emerald-dim);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-emerald);
+  }
+
+  .brand h1 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    line-height: 1.15;
+  }
+
+  .brand-date {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: capitalize;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+
+  .nav-btn:hover {
+    background: var(--bg-input);
+    color: var(--text-primary);
+  }
+
+  .nav-btn.active {
+    background: var(--accent-emerald-dim);
+    border-color: rgba(15, 163, 127, 0.22);
+    color: #096B53;
+    font-weight: 600;
+  }
+
+  .nav-btn[data-tab="evening"].active {
+    background: var(--accent-amber-dim);
+    border-color: rgba(245, 158, 11, 0.30);
+    color: #9A5200;
+  }
+
+  .nav-btn[data-tab="week"].active {
+    background: var(--accent-cyan-dim);
+    border-color: rgba(14, 165, 233, 0.26);
+    color: #0369A1;
+  }
+
+  .nav-btn[data-tab="history"].active {
+    background: #14202B;
+    border-color: #14202B;
+    color: #FFFFFF;
+  }
+
+  .nav-btn-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.7;
+  }
+
+  .sidebar-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 16px 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mini-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .mini-stat strong {
+    color: var(--text-primary);
+    background: var(--bg-input);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .btn-export-side {
+    margin-top: 6px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-export-side:hover {
+    background: var(--text-primary);
+    color: #FFFFFF;
+    border-color: var(--text-primary);
+  }
+
+  /* Main Content Area */
+  .main-content {
+    min-width: 0;
+  }
+
+  .panel {
+    display: none;
+    animation: panelFade 0.28s ease;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  @keyframes panelFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section Header */
+  .section-header {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-emerald);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .section-kicker.amber { color: var(--accent-amber-deep); }
+  .section-kicker.cyan { color: var(--accent-cyan-deep); }
+
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.5vw, 35px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text-primary);
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 6px;
+    max-width: 560px;
+  }
+
+  .date-picker-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .date-picker-wrap input[type="date"] {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    box-shadow: 0 2px 6px rgba(20, 32, 43, 0.04);
+  }
+
+  /* Grid Layouts */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card + .card {
+    margin-top: 18px;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+
+  .card-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  /* Form Fields */
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field:last-child {
+    margin-bottom: 0;
+  }
+
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .opt-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    background: var(--bg-input);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .field input[type="text"],
+  .field input[type="number"],
+  .field input[type="time"],
+  .field textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 13px 14px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .field textarea {
+    min-height: 86px;
+    resize: vertical;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #93A0AC;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    background: #FFFFFF;
+    border-color: var(--accent-emerald);
+    box-shadow: 0 0 0 4px var(--accent-emerald-dim);
+  }
+
+  .evening-theme .field input:focus,
+  .evening-theme .field textarea:focus {
+    border-color: var(--accent-amber);
+    box-shadow: 0 0 0 4px var(--accent-amber-dim);
+  }
+
+  .week-theme .field input:focus,
+  .week-theme .field textarea:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 4px var(--accent-cyan-dim);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  /* Language Sub-Block */
+  .lang-block {
+    margin: 20px 0;
+    padding: 18px;
+    background: rgba(14, 165, 233, 0.06);
+    border: 1.5px solid rgba(14, 165, 233, 0.22);
+    border-radius: var(--radius-md);
+  }
+
+  .lang-block .field input[type="number"] {
+    background: #FFFFFF;
+    border-color: rgba(14, 165, 233, 0.16);
+  }
+
+  .lang-block-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .lang-block-head span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-cyan-deep);
+  }
+
+  .lang-block-head small {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Buttons & Status */
+  .action-bar {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 22px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px -6px rgba(20, 32, 43, 0.25);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-emerald {
+    background: var(--accent-emerald);
+    color: #FFFFFF;
+  }
+
+  .btn-amber {
+    background: var(--accent-amber);
+    color: #1F1300;
+  }
+
+  .btn-cyan {
+    background: var(--accent-cyan);
+    color: #FFFFFF;
+  }
+
+  .btn-ghost {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  .status-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-emerald);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: all 0.25s ease;
+  }
+
+  .status-pill.show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Side Insight Cards */
+  .insight-card {
+    background: linear-gradient(145deg, #FFF7D6 0%, #FFEFA8 100%);
+    border: 1px solid rgba(217, 119, 6, 0.16);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .insight-card.evening {
+    background: linear-gradient(145deg, #FFF1DE 0%, #FFE0B8 100%);
+  }
+
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 38px;
+    line-height: 1;
+    color: #D97706;
+    opacity: 0.55;
+    margin-bottom: 6px;
+  }
+
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #2A1D06;
+  }
+
+  .quote-meta {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8A5A10;
+  }
+
+  .note-box {
+    margin-top: 16px;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    font-size: 13px;
+    color: var(--text-secondary);
+    box-shadow: 0 6px 18px -12px rgba(20, 32, 43, 0.08);
+  }
+
+  .note-box strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  /* Progression Delta Cards */
+  .delta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .delta-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 15px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .delta-label {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .delta-label span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .delta-label small {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .delta-badge {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .delta-badge.up {
+    background: var(--accent-emerald-dim);
+    color: #096B53;
+    border-color: rgba(15, 163, 127, 0.22);
+  }
+
+  .delta-badge.down {
+    background: var(--accent-coral-dim);
+    color: #B42E1D;
+    border-color: rgba(232, 93, 74, 0.22);
+  }
+
+  .delta-badge.neutral {
+    background: #FFFFFF;
+    color: var(--text-secondary);
+  }
+
+  .compare-summary {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--accent-emerald-dim);
+    border: 1px solid rgba(15, 163, 127, 0.22);
+    font-size: 13px;
+    color: #0A5240;
+    line-height: 1.5;
+  }
+
+  /* Archives Filter & Entries */
+  .archive-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-pill.active {
+    background: var(--text-primary);
+    color: #FFFFFF;
+    border-color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .entries-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .entry-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: 0 6px 18px -12px rgba(20, 32, 43, 0.08);
+    transition: border-color 0.2s ease;
+  }
+
+  .entry-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .entry-date {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: capitalize;
+  }
+
+  .entry-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .type-chip {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  .type-chip.morning { background: var(--accent-emerald-dim); color: #096B53; }
+  .type-chip.evening { background: var(--accent-amber-dim); color: #9A5200; }
+  .type-chip.week { background: var(--accent-cyan-dim); color: #0369A1; }
+
+  .btn-del {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  .btn-del:hover {
+    color: var(--accent-coral);
+    background: var(--accent-coral-dim);
+  }
+
+  .entry-section {
+    margin-top: 12px;
+  }
+
+  .entry-section-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .entry-field {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+    white-space: pre-wrap;
+  }
+
+  .entry-field strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .week-metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .metric-pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: var(--text-primary);
+  }
+
+  .metric-pill span {
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 42px 20px;
+    color: var(--text-muted);
+    background: var(--bg-surface);
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+  }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 16px 14px 48px;
+    }
+
+    .sidebar {
+      position: static;
+      padding: 16px;
+      gap: 16px;
+    }
+
+    .nav-list {
+      flex-direction: row;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .nav-btn {
+      white-space: nowrap;
+      width: auto;
+    }
+
+    .sidebar-footer {
+      display: none;
+    }
+
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      padding: 20px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge"><span class="brand-dot"></span> Studio Personnel</div>
+      <h1>Atelier Solaire</h1>
+      <div class="brand-date" id="today-display"></div>
+    </div>
+
+    <nav class="nav-list" aria-label="Navigation principale">
+      <button class="nav-btn active" data-tab="morning">
+        <span class="nav-btn-left"><span class="nav-index">01</span> Matin</span>
+      </button>
+      <button class="nav-btn" data-tab="evening">
+        <span class="nav-btn-left"><span class="nav-index">02</span> Soir</span>
+      </button>
+      <button class="nav-btn" data-tab="week">
+        <span class="nav-btn-left"><span class="nav-index">03</span> Bilan semaine</span>
+      </button>
+      <button class="nav-btn" data-tab="history">
+        <span class="nav-btn-left"><span class="nav-index">04</span> Archives</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="mini-stat"><span>Entrées sauvées</span><strong id="count-total">0</strong></div>
+      <div class="mini-stat"><span>Bilans hebdo</span><strong id="count-weeks">0</strong></div>
+      <button class="btn-export-side" onclick="exportData()">↓ Exporter (.JSON)</button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main-content">
+
+    <!-- PANEL 01: MATIN -->
+    <section class="panel active" id="morning">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">01 / Bien démarrer</span>
+          <h2>Donner le cap à la journée.</h2>
+          <p>Pas de liste interminable. Juste l'essentiel pour avancer avec clarté et bonne humeur.</p>
+        </div>
+        <div class="date-picker-wrap">
+          <label for="entry-date-m">Date</label>
+          <input type="date" id="entry-date-m">
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="card">
+          <div class="field">
+            <label for="m-priority">Ma priorité du jour</label>
+            <textarea id="m-priority" placeholder="La seule chose qui compte vraiment aujourd'hui…"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="m-small">Deux petites choses à faire</label>
+            <textarea id="m-small" placeholder="1. ...
+2. ..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="m-intention">Mon intention du jour</label>
+            <input type="text" id="m-intention" placeholder="Ex. : être patiente, rester curieuse, profiter du calme…">
+          </div>
+
+          <div class="field">
+            <label for="m-distraction">Ce qui risque de me distraire et ma solution pour y remédier</label>
+            <textarea id="m-distraction" placeholder="Ex. : scroller sur le téléphone → je le laisse dans une autre pièce pendant mon créneau."></textarea>
+          </div>
+
+          <div class="action-bar">
+            <button class="btn-primary btn-emerald" onclick="saveDaily('morning')">Enregistrer le matin ↗</button>
+            <span class="status-pill" id="morning-status">✓ Sauvegardé</span>
+          </div>
+        </div>
+
+        <aside>
+          <div class="insight-card">
+            <div class="quote-mark">“</div>
+            <p class="quote-text">Je n'ai pas besoin d'être au maximum. J'ai juste besoin de faire le prochain petit pas.</p>
+            <div class="quote-meta">Principe quotidien</div>
+          </div>
+          <div class="note-box">
+            <strong>Rappel utile</strong>
+            Un retard ne gâche pas ta journée. Un imprévu ne gâche pas ta semaine. Cet espace s'adapte à ton rythme.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANEL 02: SOIR -->
+    <section class="panel evening-theme" id="evening">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker amber">02 / Fin de journée</span>
+          <h2>Déposer ce qui s'est passé.</h2>
+          <p>Un regard doux et positif sur les dernières heures, sans jugement.</p>
+        </div>
+        <div class="date-picker-wrap">
+          <label for="entry-date-e">Date</label>
+          <input type="date" id="entry-date-e">
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="card">
+          <div class="field">
+            <label for="e-proud">De quoi suis-je fière aujourd'hui ?</label>
+            <textarea id="e-proud" placeholder="Une victoire, même minuscule…"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="e-happy">Un moment qui m'a fait du bien</label>
+            <textarea id="e-happy" placeholder="Un rire, une lecture, un rayon de soleil, un message…"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="e-hard">Qu'est-ce qui m'a freinée ? <span class="opt-tag">Facultatif</span></label>
+            <textarea id="e-hard" placeholder="Seulement si j'ai envie de le poser ici."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="e-tomorrow">Une chose à garder pour demain <span class="opt-tag">Facultatif</span></label>
+            <input type="text" id="e-tomorrow" placeholder="Une piste, pas une obligation.">
+          </div>
+
+          <div class="action-bar">
+            <button class="btn-primary btn-amber" onclick="saveDaily('evening')">Enregistrer le soir ↗</button>
+            <span class="status-pill" id="evening-status" style="color:var(--accent-amber-deep)">✓ Sauvegardé</span>
+          </div>
+        </div>
+
+        <aside>
+          <div class="insight-card evening">
+            <div class="quote-mark">“</div>
+            <p class="quote-text">Une journée ordinaire peut quand même être une bonne journée.</p>
+            <div class="quote-meta">Clôture du jour</div>
+          </div>
+          <div class="note-box">
+            <strong>Transition</strong>
+            Une fois cette note enregistrée, tu peux fermer la journée l'esprit léger. Le reste attendra demain.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANEL 03: BILAN SEMAINE -->
+    <section class="panel week-theme" id="week">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker cyan">03 / Bilan hebdomadaire</span>
+          <h2>Mes repères, semaine après semaine.</h2>
+          <p>Simple et rapide à remplir. La comparaison avec ton dernier bilan se calcule automatiquement.</p>
+        </div>
+        <div class="date-picker-wrap">
+          <label for="entry-date-w">Date du bilan</label>
+          <input type="date" id="entry-date-w">
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="card">
+          <h3 class="card-title">Habitudes & lecture</h3>
+          <p class="card-subtitle">Tous les champs sont libres : remplis seulement ce que tu souhaites suivre.</p>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="w-screen">Temps d'écran moyen / jour</label>
+              <input type="text" id="w-screen" placeholder="Ex. 4 h 30 ou 270 min">
+            </div>
+            <div class="field">
+              <label for="w-wake">Heure moyenne de réveil</label>
+              <input type="text" id="w-wake" placeholder="Ex. 8 h 15">
+            </div>
+            <div class="field">
+              <label for="w-pages">Nombre de pages lues</label>
+              <input type="number" id="w-pages" min="0" placeholder="Ex. 85">
+            </div>
+            <div class="field">
+              <label for="w-books">Nombre de livres terminés</label>
+              <input type="number" id="w-books" min="0" placeholder="Ex. 1">
+            </div>
+          </div>
+
+          <div class="lang-block">
+            <div class="lang-block-head">
+              <span>Temps dédié aux langues (total en minutes)</span>
+              <small>Semaine complète</small>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="w-de">Allemand (min)</label>
+                <input type="number" id="w-de" min="0" placeholder="Ex. 45">
+              </div>
+              <div class="field">
+                <label for="w-en">Anglais (min)</label>
+                <input type="number" id="w-en" min="0" placeholder="Ex. 120">
+              </div>
+              <div class="field">
+                <label for="w-ko">Coréen (min)</label>
+                <input type="number" id="w-ko" min="0" placeholder="Ex. 90">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="w-proud">Ma petite fierté de la semaine <span class="opt-tag">Facultatif</span></label>
+            <input type="text" id="w-proud" placeholder="Une phrase suffit.">
+          </div>
+
+          <div class="action-bar">
+            <button class="btn-primary btn-cyan" onclick="saveWeek()">Enregistrer le bilan ↗</button>
+            <span class="status-pill" id="week-status" style="color:var(--accent-cyan-deep)">✓ Bilan ajouté</span>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 class="card-title">Progression automatique</h3>
+            <p class="card-subtitle" id="compare-subtitle">Comparaison entre les deux derniers bilans.</p>
+
+            <div class="delta-grid">
+              <div class="delta-item">
+                <div class="delta-label">
+                  <span>Pages lues</span>
+                  <small id="sub-pages">—</small>
+                </div>
+                <div class="delta-badge neutral" id="delta-pages">—</div>
+              </div>
+
+              <div class="delta-item">
+                <div class="delta-label">
+                  <span>Temps d'écran / jour</span>
+                  <small id="sub-screen">—</small>
+                </div>
+                <div class="delta-badge neutral" id="delta-screen">—</div>
+              </div>
+
+              <div class="delta-item">
+                <div class="delta-label">
+                  <span>Allemand</span>
+                  <small id="sub-de">—</small>
+                </div>
+                <div class="delta-badge neutral" id="delta-de">—</div>
+              </div>
+
+              <div class="delta-item">
+                <div class="delta-label">
+                  <span>Anglais</span>
+                  <small id="sub-en">—</small>
+                </div>
+                <div class="delta-badge neutral" id="delta-en">—</div>
+              </div>
+
+              <div class="delta-item">
+                <div class="delta-label">
+                  <span>Coréen</span>
+                  <small id="sub-ko">—</small>
+                </div>
+                <div class="delta-badge neutral" id="delta-ko">—</div>
+              </div>
+            </div>
+
+            <div class="compare-summary" id="comparison-text">
+              Enregistre ton premier bilan hebdomadaire. La comparaison automatique apparaîtra dès le second.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANEL 04: ARCHIVES -->
+    <section class="panel" id="history">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">04 / Archives & sauvegarde</span>
+          <h2>La mémoire de ton parcours.</h2>
+          <p>Toutes tes notes restent stockées localement sur cet appareil. Exporte-les quand tu veux pour garder une copie de sécurité.</p>
+        </div>
+        <button class="btn-primary btn-emerald" onclick="exportData()">↓ Exporter mon journal</button>
+      </div>
+
+      <div class="archive-toolbar">
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all">Tout voir</button>
+          <button class="filter-pill" data-filter="daily">Quotidien (Matin / Soir)</button>
+          <button class="filter-pill" data-filter="week">Bilans hebdomadaires</button>
+        </div>
+        <button class="btn-ghost" onclick="importTrigger()">↑ Importer une sauvegarde</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+
+      <div id="entries-container" class="entries-list">
+        <div class="empty-state">Tes entrées quotidiennes et tes bilans hebdomadaires apparaîtront ici.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const STORAGE_KEY = 'goodDaysClubJournalV2'; // Conserve la compatibilité avec l'ancien fichier
+  const $ = id => document.getElementById(id);
+
+  let currentFilter = 'all';
+
+  const morningFields = ['m-priority', 'm-small', 'm-intention', 'm-distraction'];
+  const eveningFields = ['e-proud', 'e-happy', 'e-hard', 'e-tomorrow'];
+  const weekFields = ['w-screen', 'w-pages', 'w-books', 'w-wake', 'w-de', 'w-en', 'w-ko', 'w-proud'];
+
+  const fieldLabels = {
+    'm-priority': 'Priorité',
+    'm-small': 'Deux petites choses',
+    'm-intention': 'Intention',
+    'm-distraction': 'Distraction & solution',
+    'e-proud': 'Fierté du jour',
+    'e-happy': 'Moment positif',
+    'e-hard': 'Frein',
+    'e-tomorrow': 'Pour demain'
+  };
+
+  function getTodayISO() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function initDates() {
+    const now = new Date();
+    $('today-display').textContent = now.toLocaleDateString('fr-FR', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+    const iso = getTodayISO();
+    $('entry-date-m').value = iso;
+    $('entry-date-e').value = iso;
+    $('entry-date-w').value = iso;
+  }
+
+  function readData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeData(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    updateSidebarStats();
+  }
+
+  function updateSidebarStats() {
+    const all = readData();
+    $('count-total').textContent = all.length;
+    $('count-weeks').textContent = all.filter(x => x.week).length;
+  }
+
+  function showStatus(id, text) {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  /* Navigation */
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+      if (btn.dataset.tab === 'week') compareWeeks();
+      if (btn.dataset.tab === 'history') renderArchive();
+    });
+  });
+
+  /* Filters */
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+      currentFilter = pill.dataset.filter;
+      renderArchive();
+    });
+  });
+
+  /* Save Morning / Evening */
+  function saveDaily(type) {
+    const dateVal = type === 'morning' ? $('entry-date-m').value : $('entry-date-e').value;
+    const targetDate = dateVal || getTodayISO();
+    const list = readData();
+    let entry = list.find(x => x.date === targetDate && !x.onlyWeek);
+
+    if (!entry) {
+      entry = { date: targetDate };
+      list.push(entry);
+    }
+
+    const fields = type === 'morning' ? morningFields : eveningFields;
+    entry[type] = {};
+    fields.forEach(id => {
+      entry[type][id] = $(id).value.trim();
+    });
+
+    writeData(list);
+    showStatus(type + '-status', '✓ Sauvegardé');
+  }
+
+  /* Save Weekly Review */
+  function saveWeek() {
+    const targetDate = $('entry-date-w').value || getTodayISO();
+    const list = readData();
+    const weekObj = {};
+    weekFields.forEach(id => {
+      weekObj[id] = $(id).value.trim();
+    });
+
+    list.push({
+      date: targetDate,
+      onlyWeek: true,
+      week: weekObj
+    });
+
+    writeData(list);
+    showStatus('week-status', '✓ Bilan enregistré');
+    compareWeeks();
+  }
+
+  /* Parse Screen Time to Minutes */
+  function parseMinutes(str) {
+    if (!str) return null;
+    const s = String(str).toLowerCase().replace(',', '.').trim();
+    let h = 0, m = 0;
+
+    const hm = s.match(/(\d+(?:\.\d+)?)\s*h/);
+    const mm = s.match(/(\d+)\s*(?:min|m)\b/);
+
+    if (hm) h = Number(hm[1]);
+    if (mm) m = Number(mm[1]);
+
+    if (!hm && !mm) {
+      const colon = s.match(/^(\d+):(\d+)$/);
+      if (colon) {
+        h = Number(colon[1]);
+        m = Number(colon[2]);
+      } else {
+        const num = s.match(/^\d+(?:\.\d+)?$/);
+        if (num) {
+          const val = Number(num[0]);
+          return val > 24 ? Math.round(val) : Math.round(val * 60);
+        } else {
+          return null;
+        }
+      }
+    }
+    return Math.round(h * 60 + m);
+  }
+
+  function applyDelta(badgeId, subId, prevRaw, curRaw, unit, invertGood = false) {
+    const badge = $(badgeId);
+    const sub = $(subId);
+
+    const hasPrev = prevRaw !== undefined && prevRaw !== null && String(prevRaw).trim() !== '';
+    const hasCur = curRaw !== undefined && curRaw !== null && String(curRaw).trim() !== '';
+
+    if (!hasPrev || !hasCur) {
+      badge.textContent = '—';
+      badge.className = 'delta-badge neutral';
+      sub.textContent = hasCur ? `Actuel : ${curRaw} ${unit}` : 'Donnée manquante';
+      return null;
+    }
+
+    const p = Number(prevRaw);
+    const c = Number(curRaw);
+    if (!Number.isFinite(p) || !Number.isFinite(c)) {
+      badge.textContent = '—';
+      badge.className = 'delta-badge neutral';
+      sub.textContent = 'Format invalide';
+      return null;
+    }
+
+    const diff = c - p;
+    sub.textContent = `${p} → ${c} ${unit}`;
+
+    if (diff === 0) {
+      badge.textContent = `= 0 ${unit}`;
+      badge.className = 'delta-badge neutral';
+    } else if (diff > 0) {
+      badge.textContent = `+${diff} ${unit}`;
+      badge.className = invertGood ? 'delta-badge down' : 'delta-badge up';
+    } else {
+      badge.textContent = `${diff} ${unit}`;
+      badge.className = invertGood ? 'delta-badge up' : 'delta-badge down';
+    }
+    return diff;
+  }
+
+  /* Automatic Weekly Comparison */
+  function compareWeeks() {
+    const weeks = readData()
+      .filter(x => x.week)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    const summary = $('comparison-text');
+    const subtitle = $('compare-subtitle');
+
+    if (weeks.length < 2) {
+      subtitle.textContent = weeks.length === 1
+        ? '1 bilan enregistré. En attente du suivant pour comparer.'
+        : 'Comparaison entre les deux derniers bilans.';
+      ['pages', 'screen', 'de', 'en', 'ko'].forEach(k => {
+        $('delta-' + k).textContent = '—';
+        $('delta-' + k).className = 'delta-badge neutral';
+        $('sub-' + k).textContent = '—';
+      });
+      summary.textContent = weeks.length === 1
+        ? 'Ton premier bilan est bien sauvegardé. Ajoute le bilan de la semaine prochaine pour voir tes écarts automatiquement.'
+        : 'Enregistre ton premier bilan hebdomadaire. La comparaison automatique apparaîtra dès le second.';
+      return;
+    }
+
+    const prevEntry = weeks[weeks.length - 2];
+    const curEntry = weeks[weeks.length - 1];
+    const prev = prevEntry.week;
+    const cur = curEntry.week;
+
+    const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+    subtitle.textContent = `Comparaison : ${fmtDate(prevEntry.date)} → ${fmtDate(curEntry.date)}`;
+
+    const msgs = [];
+
+    const dPages = applyDelta('delta-pages', 'sub-pages', prev['w-pages'], cur['w-pages'], 'pages', false);
+    if (dPages !== null) {
+      msgs.push(dPages > 0 ? `+${dPages} page(s) lue(s)` : dPages < 0 ? `${dPages} page(s) lue(s)` : 'Lecture stable');
+    }
+
+    const s1 = parseMinutes(prev['w-screen']);
+    const s2 = parseMinutes(cur['w-screen']);
+    const dScreen = applyDelta('delta-screen', 'sub-screen', s1, s2, 'min/j', true);
+    if (dScreen !== null) {
+      msgs.push(dScreen < 0 ? `écran en baisse de ${Math.abs(dScreen)} min/j` : dScreen > 0 ? `écran en hausse de +${dScreen} min/j` : 'temps d’écran stable');
+    }
+
+    const dDe = applyDelta('delta-de', 'sub-de', prev['w-de'], cur['w-de'], 'min', false);
+    const dEn = applyDelta('delta-en', 'sub-en', prev['w-en'], cur['w-en'], 'min', false);
+    const dKo = applyDelta('delta-ko', 'sub-ko', prev['w-ko'], cur['w-ko'], 'min', false);
+
+    if (dDe !== null && dDe !== 0) msgs.push(`allemand ${dDe > 0 ? '+' : ''}${dDe} min`);
+    if (dEn !== null && dEn !== 0) msgs.push(`anglais ${dEn > 0 ? '+' : ''}${dEn} min`);
+    if (dKo !== null && dKo !== 0) msgs.push(`coréen ${dKo > 0 ? '+' : ''}${dKo} min`);
+
+    summary.textContent = msgs.length
+      ? 'Bilan rapide : ' + msgs.join(' · ') + '.'
+      : 'Renseigne les indicateurs chiffrés sur deux bilans pour afficher la synthèse.';
+  }
+
+  /* Render Archive */
+  function renderArchive() {
+    const all = readData().map((item, originalIndex) => ({ item, originalIndex }));
+    const filtered = all.filter(({ item }) => {
+      if (currentFilter === 'week') return Boolean(item.week);
+      if (currentFilter === 'daily') return Boolean(item.morning || item.evening);
+      return true;
+    }).reverse();
+
+    const container = $('entries-container');
+    container.innerHTML = '';
+
+    if (!filtered.length) {
+      container.innerHTML = '<div class="empty-state">Aucune entrée ne correspond à ce filtre pour le moment.</div>';
+      return;
+    }
+
+    filtered.forEach(({ item, originalIndex }) => {
+      const card = document.createElement('article');
+      card.className = 'entry-card';
+
+      const top = document.createElement('div');
+      top.className = 'entry-top';
+
+      const dateEl = document.createElement('div');
+      dateEl.className = 'entry-date';
+      dateEl.textContent = new Date(item.date + 'T12:00:00').toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      const rightWrap = document.createElement('div');
+      rightWrap.className = 'entry-tags';
+
+      if (item.morning) {
+        const c = document.createElement('span');
+        c.className = 'type-chip morning';
+        c.textContent = 'Matin';
+        rightWrap.appendChild(c);
+      }
+      if (item.evening) {
+        const c = document.createElement('span');
+        c.className = 'type-chip evening';
+        c.textContent = 'Soir';
+        rightWrap.appendChild(c);
+      }
+      if (item.week) {
+        const c = document.createElement('span');
+        c.className = 'type-chip week';
+        c.textContent = 'Bilan semaine';
+        rightWrap.appendChild(c);
+      }
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn-del';
+      delBtn.textContent = 'Supprimer';
+      delBtn.onclick = () => {
+        if (confirm('Supprimer cette entrée définitivement ?')) {
+          const updated = readData();
+          updated.splice(originalIndex, 1);
+          writeData(updated);
+          renderArchive();
+          compareWeeks();
+        }
+      };
+
+      rightWrap.appendChild(delBtn);
+      top.append(dateEl, rightWrap);
+      card.appendChild(top);
+
+      // Morning & Evening sections
+      [['Matin', item.morning], ['Soir', item.evening]].forEach(([label, obj]) => {
+        if (!obj) return;
+        const hasContent = Object.values(obj).some(v => v && String(v).trim() !== '');
+        if (!hasContent) return;
+
+        const sec = document.createElement('div');
+        sec.className = 'entry-section';
+        const title = document.createElement('div');
+        title.className = 'entry-section-title';
+        title.textContent = label;
+        sec.appendChild(title);
+
+        Object.entries(obj).forEach(([k, v]) => {
+          if (!v || !String(v).trim()) return;
+          const p = document.createElement('p');
+          p.className = 'entry-field';
+          const lbl = document.createElement('strong');
+          lbl.textContent = (fieldLabels[k] || k) + ' : ';
+          p.appendChild(lbl);
+          p.appendChild(document.createTextNode(v));
+          sec.appendChild(p);
+        });
+        card.appendChild(sec);
+      });
+
+      // Week section
+      if (item.week) {
+        const w = item.week;
+        const sec = document.createElement('div');
+        sec.className = 'entry-section';
+        const title = document.createElement('div');
+        title.className = 'entry-section-title';
+        title.textContent = 'Indicateurs de la semaine';
+        sec.appendChild(title);
+
+        const row = document.createElement('div');
+        row.className = 'week-metrics-row';
+
+        const metrics = [
+          ['Écran / j', w['w-screen']],
+          ['Réveil', w['w-wake']],
+          ['Pages', w['w-pages']],
+          ['Livres', w['w-books']],
+          ['Allemand', w['w-de'] ? w['w-de'] + ' min' : ''],
+          ['Anglais', w['w-en'] ? w['w-en'] + ' min' : ''],
+          ['Coréen', w['w-ko'] ? w['w-ko'] + ' min' : '']
+        ];
+
+        metrics.forEach(([mLabel, mVal]) => {
+          if (!mVal && mVal !== 0) return;
+          const pill = document.createElement('div');
+          pill.className = 'metric-pill';
+          const s = document.createElement('span');
+          s.textContent = mLabel + ' :';
+          pill.appendChild(s);
+          pill.appendChild(document.createTextNode(' ' + mVal));
+          row.appendChild(pill);
+        });
+
+        if (row.children.length > 0) sec.appendChild(row);
+
+        if (w['w-proud']) {
+          const p = document.createElement('p');
+          p.className = 'entry-field';
+          p.style.marginTop = '10px';
+          const lbl = document.createElement('strong');
+          lbl.textContent = 'Fierté de la semaine : ';
+          p.appendChild(lbl);
+          p.appendChild(document.createTextNode(w['w-proud']));
+          sec.appendChild(p);
+        }
+
+        card.appendChild(sec);
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  /* Export & Import JSON */
+  function exportData() {
+    const data = readData();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `atelier-solaire-journal-${getTodayISO()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importTrigger() {
+    $('import-file').click();
+  }
+
+  function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (!Array.isArray(imported)) throw new Error('Format invalide');
+        writeData(imported);
+        renderArchive();
+        compareWeeks();
+        alert('Sauvegarde importée avec succès !');
+      } catch (err) {
+        alert('Impossible de lire ce fichier JSON.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* Bootstrap */
+  initDates();
+  updateSidebarStats();
+  compareWeeks();
+</script>
+</body>
+</html>
+Affichage de atelier_solaire_journal.html
